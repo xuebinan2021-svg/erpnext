@@ -1,0 +1,11 @@
+{
+ "content": null,
+ "doctype": "Page",
+ "module": "After Sales Workflow",
+ "name": "after-sales-dashboard",
+ "page_name": "After Sales Dashboard",
+ "roles": [{"role": "Sales Manager"}, {"role": "System Manager"}],
+ "standard": "Yes",
+ "system_page": 0,
+ "title": "After Sales Dashboard"
+}

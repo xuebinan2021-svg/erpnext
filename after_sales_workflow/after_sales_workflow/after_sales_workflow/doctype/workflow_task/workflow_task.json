@@ -1,0 +1,31 @@
+{
+ "actions": [],
+ "allow_events_in_timeline": 1,
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["naming_series", "after_sales_request", "task_type", "subject", "assignee", "due_date", "status", "completed_on", "remarks"],
+ "fields": [
+  {"default": "WFT-.YYYY.-", "fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "WFT-.YYYY.-", "reqd": 1, "set_only_once": 1},
+  {"fieldname": "after_sales_request", "fieldtype": "Link", "in_list_view": 1, "label": "After Sales Request", "options": "After Sales Request", "reqd": 1},
+  {"fieldname": "task_type", "fieldtype": "Select", "in_list_view": 1, "label": "Task Type", "options": "Identify Request\nPrepare Quotation\nApprove Quotation\nCheck Inventory\nPurchase\nReceive\nDeliver\nInvoice\nCollect Payment\nOther", "reqd": 1},
+  {"fieldname": "subject", "fieldtype": "Data", "in_list_view": 1, "label": "Subject", "reqd": 1},
+  {"fieldname": "assignee", "fieldtype": "Link", "in_list_view": 1, "label": "Assignee", "options": "User", "reqd": 1},
+  {"fieldname": "due_date", "fieldtype": "Date", "in_list_view": 1, "label": "Due Date"},
+  {"default": "Open", "fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "in_standard_filter": 1, "label": "Status", "options": "Open\nIn Progress\nCompleted\nCancelled", "reqd": 1},
+  {"fieldname": "completed_on", "fieldtype": "Datetime", "label": "Completed On", "read_only": 1},
+  {"fieldname": "remarks", "fieldtype": "Small Text", "label": "Remarks"}
+ ],
+ "module": "After Sales Workflow",
+ "name": "Workflow Task",
+ "permissions": [
+  {"create": 1, "read": 1, "report": 1, "role": "Sales User", "write": 1},
+  {"create": 1, "read": 1, "report": 1, "role": "Support Team", "write": 1},
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "Sales Manager", "write": 1},
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1}
+ ],
+ "sort_field": "due_date",
+ "sort_order": "ASC",
+ "title_field": "subject",
+ "track_changes": 1
+}

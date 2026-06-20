@@ -1,6 +1,6 @@
 import frappe
 from frappe import _
-from frappe.utils import cint, now_datetime
+from frappe.utils import cint, now_datetime, today
 
 
 def get_request(name):
@@ -186,3 +186,30 @@ def record_payment(after_sales_request, payment_entry, fully_paid=1):
 	request.db_set("payment_entry", payment_entry)
 	request.db_set("status", "Paid" if cint(fully_paid) else "Outstanding Balance")
 	return payment_entry
+
+
+@frappe.whitelist()
+def create_workflow_task(after_sales_request, task_type, subject, assignee, due_date=None):
+	request = get_request(after_sales_request)
+	task = frappe.get_doc(
+		{
+			"doctype": "Workflow Task",
+			"after_sales_request": request.name,
+			"task_type": task_type,
+			"subject": subject,
+			"assignee": assignee,
+			"due_date": due_date,
+		}
+	)
+	task.insert()
+	return task.name
+
+
+@frappe.whitelist()
+def get_workflow_dashboard():
+	frappe.only_for(("Sales Manager", "System Manager"))
+	statuses = frappe.get_all(
+		"After Sales Request", fields=["status", "count(name) as count"], group_by="status", order_by="status"
+	)
+	overdue_tasks = frappe.db.count("Workflow Task", {"status": ["in", ["Open", "In Progress"]], "due_date": ["<=", today()]})
+	return {"statuses": statuses, "overdue_tasks": overdue_tasks}
