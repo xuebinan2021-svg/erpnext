@@ -12,6 +12,26 @@ class AfterSalesRequest(Document):
 	def validate(self):
 		self.validate_contact_customer_link()
 
+	def after_insert(self):
+		self.add_activity("Created", _("After-sales request created."))
+
+	def on_update(self):
+		if self.has_value_changed("status"):
+			self.add_activity("Status Changed", _("Status changed to {0}.").format(self.status))
+		if self.has_value_changed("primary_attachment") and self.primary_attachment:
+			self.add_activity("Attachment Added", _("Primary attachment updated."))
+
+	def add_activity(self, action, details):
+		frappe.get_doc(
+			{
+				"doctype": "After Sales Activity",
+				"after_sales_request": self.name,
+				"action": action,
+				"details": details,
+				"actor": frappe.session.user,
+			}
+		).insert(ignore_permissions=True)
+
 	def validate_contact_customer_link(self):
 		if not self.contact or not self.customer:
 			return

@@ -23,6 +23,9 @@
   "received_on",
   "description",
   "company",
+  "collaboration_section",
+  "primary_attachment",
+  "internal_notes",
   "requirements_section",
   "requirement_items",
   "linked_documents_section",
@@ -154,6 +157,21 @@
    "options": "Company"
   },
   {
+   "fieldname": "collaboration_section",
+   "fieldtype": "Section Break",
+   "label": "Collaboration"
+  },
+  {
+   "fieldname": "primary_attachment",
+   "fieldtype": "Attach",
+   "label": "Primary Attachment"
+  },
+  {
+   "fieldname": "internal_notes",
+   "fieldtype": "Text Editor",
+   "label": "Internal Notes"
+  },
+  {
    "fieldname": "requirements_section",
    "fieldtype": "Section Break",
    "label": "Requirement Items"
@@ -221,7 +239,14 @@
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
- "links": [],
+ "links": [
+  {"link_doctype": "Quotation Approval", "link_fieldname": "after_sales_request"},
+  {"link_doctype": "Purchase Task", "link_fieldname": "after_sales_request"},
+  {"link_doctype": "Inventory Check", "link_fieldname": "after_sales_request"},
+  {"link_doctype": "Arrival Record", "link_fieldname": "after_sales_request"},
+  {"link_doctype": "Workflow Task", "link_fieldname": "after_sales_request"},
+  {"link_doctype": "After Sales Activity", "link_fieldname": "after_sales_request"}
+ ],
  "module": "After Sales Workflow",
  "name": "After Sales Request",
  "naming_rule": "By \"Naming Series\" field",

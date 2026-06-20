@@ -1,0 +1,26 @@
+{
+ "actions": [],
+ "allow_events_in_timeline": 1,
+ "autoname": "hash",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["after_sales_request", "action", "details", "actor", "occurred_on"],
+ "fields": [
+  {"fieldname": "after_sales_request", "fieldtype": "Link", "in_list_view": 1, "label": "After Sales Request", "options": "After Sales Request", "reqd": 1},
+  {"fieldname": "action", "fieldtype": "Data", "in_list_view": 1, "label": "Action", "reqd": 1},
+  {"fieldname": "details", "fieldtype": "Small Text", "label": "Details"},
+  {"fieldname": "actor", "fieldtype": "Link", "in_list_view": 1, "label": "Actor", "options": "User", "read_only": 1},
+  {"default": "Now", "fieldname": "occurred_on", "fieldtype": "Datetime", "in_list_view": 1, "label": "Occurred On", "read_only": 1}
+ ],
+ "module": "After Sales Workflow",
+ "name": "After Sales Activity",
+ "permissions": [
+  {"read": 1, "report": 1, "role": "Sales User"},
+  {"read": 1, "report": 1, "role": "Support Team"},
+  {"delete": 1, "read": 1, "report": 1, "role": "Sales Manager"},
+  {"delete": 1, "read": 1, "report": 1, "role": "System Manager"}
+ ],
+ "sort_field": "occurred_on",
+ "sort_order": "DESC",
+ "title_field": "action"
+}
