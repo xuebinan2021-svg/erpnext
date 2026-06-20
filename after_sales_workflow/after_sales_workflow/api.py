@@ -128,3 +128,61 @@ def create_purchase_task(after_sales_request, requirement_item, supplier=None, e
 	purchase_task.insert()
 	request.db_set("status", "To Procure / To Stock")
 	return purchase_task.name
+
+
+def assert_read_permission(doctype, name):
+	frappe.has_permission(doctype, "read", name, throw=True)
+
+
+@frappe.whitelist()
+def record_arrival(after_sales_request, purchase_receipt, purchase_task=None, item_code=None, received_qty=None):
+	request = get_request(after_sales_request)
+	assert_read_permission("Purchase Receipt", purchase_receipt)
+	if purchase_task:
+		purchase_task_doc = frappe.get_doc("Purchase Task", purchase_task)
+		if purchase_task_doc.after_sales_request != request.name:
+			frappe.throw(_("The purchase task does not belong to this request."))
+		purchase_task_doc.status = "Arrived"
+		purchase_task_doc.save()
+
+	arrival = frappe.get_doc(
+		{
+			"doctype": "Arrival Record",
+			"after_sales_request": request.name,
+			"purchase_task": purchase_task,
+			"purchase_receipt": purchase_receipt,
+			"item_code": item_code,
+			"received_qty": received_qty,
+		}
+	)
+	arrival.insert()
+	request.db_set("purchase_receipt", purchase_receipt)
+	request.db_set("status", "Arrived")
+	return arrival.name
+
+
+@frappe.whitelist()
+def record_delivery(after_sales_request, delivery_note):
+	request = get_request(after_sales_request)
+	assert_read_permission("Delivery Note", delivery_note)
+	request.db_set("delivery_note", delivery_note)
+	request.db_set("status", "Delivered")
+	return delivery_note
+
+
+@frappe.whitelist()
+def record_invoice(after_sales_request, sales_invoice):
+	request = get_request(after_sales_request)
+	assert_read_permission("Sales Invoice", sales_invoice)
+	request.db_set("sales_invoice", sales_invoice)
+	request.db_set("status", "Invoiced")
+	return sales_invoice
+
+
+@frappe.whitelist()
+def record_payment(after_sales_request, payment_entry, fully_paid=1):
+	request = get_request(after_sales_request)
+	assert_read_permission("Payment Entry", payment_entry)
+	request.db_set("payment_entry", payment_entry)
+	request.db_set("status", "Paid" if cint(fully_paid) else "Outstanding Balance")
+	return payment_entry

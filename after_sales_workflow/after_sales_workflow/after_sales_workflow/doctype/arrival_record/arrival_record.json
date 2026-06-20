@@ -1,0 +1,31 @@
+{
+ "actions": [],
+ "allow_events_in_timeline": 1,
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["naming_series", "after_sales_request", "purchase_task", "purchase_receipt", "item_code", "received_qty", "arrival_date", "status", "remarks"],
+ "fields": [
+  {"default": "ARR-.YYYY.-", "fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "ARR-.YYYY.-", "reqd": 1, "set_only_once": 1},
+  {"fieldname": "after_sales_request", "fieldtype": "Link", "in_list_view": 1, "label": "After Sales Request", "options": "After Sales Request", "reqd": 1},
+  {"fieldname": "purchase_task", "fieldtype": "Link", "label": "Purchase Task", "options": "Purchase Task"},
+  {"fieldname": "purchase_receipt", "fieldtype": "Link", "in_list_view": 1, "label": "Purchase Receipt", "options": "Purchase Receipt", "reqd": 1},
+  {"fieldname": "item_code", "fieldtype": "Link", "label": "Item", "options": "Item"},
+  {"fieldname": "received_qty", "fieldtype": "Float", "label": "Received Quantity"},
+  {"default": "Today", "fieldname": "arrival_date", "fieldtype": "Date", "label": "Arrival Date", "reqd": 1},
+  {"default": "Arrived", "fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "label": "Status", "options": "Arrived\nDelayed\nCancelled", "reqd": 1},
+  {"fieldname": "remarks", "fieldtype": "Small Text", "label": "Remarks"}
+ ],
+ "module": "After Sales Workflow",
+ "name": "Arrival Record",
+ "permissions": [
+  {"create": 1, "read": 1, "report": 1, "role": "Purchase User", "write": 1},
+  {"create": 1, "read": 1, "report": 1, "role": "Stock User", "write": 1},
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "Purchase Manager", "write": 1},
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "purchase_receipt",
+ "track_changes": 1
+}
