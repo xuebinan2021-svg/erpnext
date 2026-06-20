@@ -30,3 +30,21 @@ class AfterSalesRequest(Document):
 			frappe.throw(
 				_("Contact {0} is not linked to Customer {1}.").format(self.contact, self.customer)
 			)
+
+	@frappe.whitelist()
+	def identify(self):
+		self.check_permission("write")
+		if self.status not in {"New", "Incomplete"}:
+			frappe.throw(_("Only new or incomplete requests can be identified."))
+
+		self.status = "Identified"
+		self.save()
+
+	@frappe.whitelist()
+	def resume(self):
+		self.check_permission("write")
+		if self.status != "Suspended":
+			frappe.throw(_("Only suspended requests can be resumed."))
+
+		self.status = "Identified"
+		self.save()

@@ -22,7 +22,15 @@
   "source",
   "received_on",
   "description",
-  "company"
+  "company",
+  "linked_documents_section",
+  "quotation",
+  "sales_order",
+  "purchase_order",
+  "purchase_receipt",
+  "delivery_note",
+  "sales_invoice",
+  "payment_entry"
  ],
  "fields": [
   {
@@ -41,7 +49,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Status",
-   "options": "New\nIdentified\nIncomplete\nCancelled\nSuspended",
+   "options": "New\nIdentified\nQuotation Pending\nQuotation Approval Pending\nQuoted\nCustomer Confirmed\nTo Procure / To Stock\nArrived\nTo Deliver\nDelivered\nInvoiced\nPaid\nClosed\nCancelled\nIncomplete\nQuotation Rejected\nProcurement Delayed\nArrival Delayed\nDelivery Delayed\nOutstanding Balance\nSuspended",
    "reqd": 1,
    "search_index": 1
   },
@@ -142,6 +150,60 @@
    "in_standard_filter": 1,
    "label": "Company",
    "options": "Company"
+  },
+  {
+   "fieldname": "linked_documents_section",
+   "fieldtype": "Section Break",
+   "label": "Linked ERPNext Documents"
+  },
+  {
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "Quotation",
+   "options": "Quotation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_order",
+   "fieldtype": "Link",
+   "label": "Purchase Order",
+   "options": "Purchase Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_receipt",
+   "fieldtype": "Link",
+   "label": "Purchase Receipt",
+   "options": "Purchase Receipt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivery_note",
+   "fieldtype": "Link",
+   "label": "Delivery Note",
+   "options": "Delivery Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_entry",
+   "fieldtype": "Link",
+   "label": "Payment Entry",
+   "options": "Payment Entry",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
