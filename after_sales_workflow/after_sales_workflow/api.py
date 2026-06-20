@@ -2,6 +2,8 @@ import frappe
 from frappe import _
 from frappe.utils import cint, now_datetime, today
 
+from after_sales_workflow.workflow import advance_request
+
 
 def get_request(name):
 	request = frappe.get_doc("After Sales Request", name)
@@ -213,3 +215,9 @@ def get_workflow_dashboard():
 	)
 	overdue_tasks = frappe.db.count("Workflow Task", {"status": ["in", ["Open", "In Progress"]], "due_date": ["<=", today()]})
 	return {"statuses": statuses, "overdue_tasks": overdue_tasks}
+
+
+@frappe.whitelist()
+def advance_workflow(after_sales_request, status, remarks=None):
+	request = get_request(after_sales_request)
+	return advance_request(request, status, remarks)

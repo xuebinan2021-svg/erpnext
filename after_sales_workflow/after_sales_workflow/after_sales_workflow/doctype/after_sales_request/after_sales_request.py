@@ -66,5 +66,6 @@ class AfterSalesRequest(Document):
 		if self.status != "Suspended":
 			frappe.throw(_("Only suspended requests can be resumed."))
 
-		self.status = "Identified"
+		self.status = self.status_before_suspend or "Identified"
+		self.status_before_suspend = None
 		self.save()

@@ -10,6 +10,7 @@
  "field_order": [
   "naming_series",
   "status",
+  "status_before_suspend",
   "customer_section",
   "customer",
   "customer_name",
@@ -57,6 +58,13 @@
    "options": "New\nIdentified\nQuotation Pending\nQuotation Approval Pending\nQuoted\nCustomer Confirmed\nTo Procure / To Stock\nArrived\nTo Deliver\nDelivered\nInvoiced\nPaid\nClosed\nCancelled\nIncomplete\nQuotation Rejected\nProcurement Delayed\nArrival Delayed\nDelivery Delayed\nOutstanding Balance\nSuspended",
    "reqd": 1,
    "search_index": 1
+  },
+  {
+   "fieldname": "status_before_suspend",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Status Before Suspend",
+   "read_only": 1
   },
   {
    "fieldname": "customer_section",
