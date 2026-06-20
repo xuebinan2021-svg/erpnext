@@ -1,0 +1,30 @@
+{
+ "actions": [],
+ "allow_events_in_timeline": 1,
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["naming_series", "after_sales_request", "requirement_item", "item_code", "warehouse", "required_qty", "available_qty", "reserved_qty", "result", "checked_on"],
+ "fields": [
+  {"default": "INVCHK-.YYYY.-", "fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "INVCHK-.YYYY.-", "reqd": 1, "set_only_once": 1},
+  {"fieldname": "after_sales_request", "fieldtype": "Link", "in_list_view": 1, "label": "After Sales Request", "options": "After Sales Request", "reqd": 1},
+  {"fieldname": "requirement_item", "fieldtype": "Link", "label": "Requirement Item", "options": "Requirement Item"},
+  {"fieldname": "item_code", "fieldtype": "Link", "in_list_view": 1, "label": "Item", "options": "Item", "reqd": 1},
+  {"fieldname": "warehouse", "fieldtype": "Link", "in_list_view": 1, "label": "Warehouse", "options": "Warehouse", "reqd": 1},
+  {"fieldname": "required_qty", "fieldtype": "Float", "label": "Required Quantity", "reqd": 1},
+  {"fieldname": "available_qty", "fieldtype": "Float", "label": "Available Quantity", "read_only": 1},
+  {"fieldname": "reserved_qty", "fieldtype": "Float", "label": "Reserved Quantity", "read_only": 1},
+  {"fieldname": "result", "fieldtype": "Select", "in_list_view": 1, "label": "Result", "options": "Available\nPartially Available\nUnavailable", "read_only": 1},
+  {"fieldname": "checked_on", "fieldtype": "Datetime", "label": "Checked On", "read_only": 1}
+ ],
+ "module": "After Sales Workflow",
+ "name": "Inventory Check",
+ "permissions": [
+  {"create": 1, "read": 1, "report": 1, "role": "Stock User", "write": 1},
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "Stock Manager", "write": 1},
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "item_code"
+}

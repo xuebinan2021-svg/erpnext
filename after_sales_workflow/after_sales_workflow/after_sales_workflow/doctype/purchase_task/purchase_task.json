@@ -1,0 +1,31 @@
+{
+ "actions": [],
+ "allow_events_in_timeline": 1,
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["naming_series", "after_sales_request", "requirement_item", "item_code", "qty", "supplier", "purchase_order", "status", "expected_arrival_date", "delay_reason"],
+ "fields": [
+  {"default": "PURTASK-.YYYY.-", "fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "PURTASK-.YYYY.-", "reqd": 1, "set_only_once": 1},
+  {"fieldname": "after_sales_request", "fieldtype": "Link", "in_list_view": 1, "label": "After Sales Request", "options": "After Sales Request", "reqd": 1},
+  {"fieldname": "requirement_item", "fieldtype": "Link", "label": "Requirement Item", "options": "Requirement Item"},
+  {"fieldname": "item_code", "fieldtype": "Link", "in_list_view": 1, "label": "Item", "options": "Item", "reqd": 1},
+  {"fieldname": "qty", "fieldtype": "Float", "label": "Quantity", "reqd": 1},
+  {"fieldname": "supplier", "fieldtype": "Link", "label": "Supplier", "options": "Supplier"},
+  {"fieldname": "purchase_order", "fieldtype": "Link", "label": "Purchase Order", "options": "Purchase Order"},
+  {"default": "Pending", "fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "in_standard_filter": 1, "label": "Status", "options": "Pending\nEnquiry\nOrdered\nArrived\nDelayed\nCancelled", "reqd": 1},
+  {"fieldname": "expected_arrival_date", "fieldtype": "Date", "label": "Expected Arrival Date"},
+  {"fieldname": "delay_reason", "fieldtype": "Small Text", "label": "Delay Reason"}
+ ],
+ "module": "After Sales Workflow",
+ "name": "Purchase Task",
+ "permissions": [
+  {"create": 1, "read": 1, "report": 1, "role": "Purchase User", "write": 1},
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "Purchase Manager", "write": 1},
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "item_code",
+ "track_changes": 1
+}
