@@ -23,6 +23,8 @@
   "received_on",
   "description",
   "company",
+  "requirements_section",
+  "requirement_items",
   "linked_documents_section",
   "quotation",
   "sales_order",
@@ -150,6 +152,17 @@
    "in_standard_filter": 1,
    "label": "Company",
    "options": "Company"
+  },
+  {
+   "fieldname": "requirements_section",
+   "fieldtype": "Section Break",
+   "label": "Requirement Items"
+  },
+  {
+   "fieldname": "requirement_items",
+   "fieldtype": "Table",
+   "label": "Requirement Items",
+   "options": "Requirement Item"
   },
   {
    "fieldname": "linked_documents_section",
